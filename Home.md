@@ -1,11 +1,23 @@
 # Welcome to isPCR
 
-isPCR is an *in silico* PCR tool, that allows to explore the efficiency of a primer pair on an arbitrary taxonomic branch.
+isPCR is an *in silico* PCR tool, that allows to explore the efficiency of a primer pair on an arbitrary taxonomic branch. You can either explore the results visually or create a dump file listing for each lineages below the user-given root node coverage and resolution statistics w.r.t. species and genus levels.
+
+## Usage
+
+  * *isPCR* provides some common primer sequences. To see a list and run an *in silico* PCR with one of them, type:
+```
+python isPCR.py --list_primers
+python isPCR.py --taxid 12345 --primer DIV4
+```  
+  * or define your own sequences:
+```
+python isPCR.py --taxid 12345 --primer_fwd <sequence> --primer_rev <sequence>
+```
 
 ## Getting Started
 In order to run the *in silico* PCR tool on the latest reference dataset provided by e.g. NCBI on their [downlad page](ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/), you have to setup two databases: one that allows efficient parsing in the taxonomic tree, and one that allows search for sequence matches via BLAST. From hereon I assume, you use PostgreSQL, the taxonomy files and the *nt* dataset provided by NCBI, but you can use any reference sequence file following the same format, i.e. fasta format and NCBI nomenclatura for accession numbers.
 
-### Requirements
+### Prerequisites
 
   * Python3
 
@@ -32,5 +44,6 @@ As shown in Figure X, the taxonomy database has four tables. Three tables are a 
 Taxonomies change over time and should be updated regularly. If you have already setup everything, but just wish to update the taxonomies:
   * `python isPCR.py --update tax_db --src_dir <src_dir> --db_dir <db_dir>`
  
-### BLAST Database
+### Step 3: BLAST Database
+
 
