@@ -40,7 +40,9 @@ Launch the `setup` routine which will
   * create a directory for the taxonomy database (`~/isPCR/taxDB`)
   * downloads the latest taxonomy with md5 hash check
   * builds the taxonomy database
-  
+
+The same proceeding applies to updates of the taxonomy.
+
 ```
 python setup.py --taxonomy
 ```
@@ -65,17 +67,3 @@ If you wish to separate download and building you can do
 python setup.py --reference --download
 python setup.py --reference --build
 ```  
-
-
-Create a data directory, e.g.`src_dir`, and place there these unpacked files
-     * reference data set: *nt.gz* and *nt.gz.md5* from ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/
-     * taxonomy: *new_taxdump* from ftp://ftp.ncbi.nih.gov/pub/taxonomy
-  3. Change into the cloned git repository and start building the taxonomy database. `src_dir` refers to the path of your downloads and `db_dir` to the directory (will be created) where the PostgreSQL database will be built.. 
-     * `cd ~/git/isPCR`
-     * `python isPCR.py --init tax_db --src_dir <src_dir> --db_dir <db_dir>`
-
-#### Update
-
-Taxonomies change over time and should be updated regularly. If you have already setup everything, but just wish to update the taxonomies:
-  * `python isPCR.py --update tax_db --src_dir <src_dir> --db_dir <db_dir>`
-
