@@ -15,16 +15,23 @@ python isPCR.py --taxid 12345 --primer_fwd <sequence> --primer_rev <sequence>
 ```
 
 ## Getting Started
-In order to run the *in silico* PCR tool on the latest reference dataset provided by e.g. NCBI on their [downlad page](ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/), you have to setup two databases: one that allows efficient parsing in the taxonomic tree, and one that allows search for sequence matches via BLAST. From hereon I assume, you use PostgreSQL, the taxonomy files and the *nt* dataset provided by NCBI, but you can use any reference sequence file following the same format, i.e. fasta format and NCBI nomenclatura for accession numbers.
+In order to run the *in silico* PCR tool on the latest reference dataset provided by e.g. NCBI on their [downlad page](ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/), you have to setup two databases: one that allows efficient parsing in the taxonomic tree, and one that allows search for sequence matches via BLAST. From hereon I assume, you use PostgreSQL, the taxonomy files and the *nt* dataset provided by NCBI, but you can use any reference sequence file following the same format, i.e. fasta format and NCBI nomenclatura for accession numbers. In case you use the `setup.sh` script, the following directories will be created:
+
+  * `~/isPCR/tmp` for temporary files
+  * `~/isPCR/taxDB` for the taxonomy database
+  * `~/isPCR/blastDB` for the reference database   
 
 ### Prerequisites
 
   * Python3
+  * enough storage capacities, mainly for the reference data set that covers the taxonomic branches you are insterested in (the complete `nt(.fasta)` data set is about 210 GB!)
 
 ### Step 1: Clone isPCR
 In your git directory:
-
-`git clone https://github.com/mariehoffmann/isPCR.git`
+```
+cd ~/git
+git clone https://github.com/mariehoffmann/isPCR.git
+```
 
 ### Step 2: Taxonomy Database
 As shown in Figure X, the taxonomy database has four tables. Three tables are a subset of the tables provided by NCBI when downloading the taxonomy package, whereas *Accessions* contains a pre-computed list of available accessions given a taxonomic identifier (taxid).
@@ -32,7 +39,14 @@ As shown in Figure X, the taxonomy database has four tables. Three tables are a 
 #### Initial Setup
 
   1. Download and install PostgreSQL
-  2. Create a data directory, e.g.`src_dir`, and place there these unpacked files
+  2. Launch the helper script `setup.sh`
+```
+cd ~/git/isPCR
+./setup.sh
+```
+  which 
+
+Create a data directory, e.g.`src_dir`, and place there these unpacked files
      * reference data set: *nt.gz* and *nt.gz.md5* from ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/
      * taxonomy: *new_taxdump* from ftp://ftp.ncbi.nih.gov/pub/taxonomy
   3. Change into the cloned git repository and start building the taxonomy database. `src_dir` refers to the path of your downloads and `db_dir` to the directory (will be created) where the PostgreSQL database will be built.. 
