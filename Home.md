@@ -23,8 +23,8 @@ In order to run the *in silico* PCR tool on the latest reference dataset provide
 
 ### Prerequisites
 
-  * Python 3.2-3.7 and psycopg2
-  * PostgreSQL
+  * Python 3.2 to 3.7 and psycopg2
+  * PostgreSQL 7.4 to 11
   * Free space depending on the size of your reference data set. The complete `nt(.fasta)` data set is about 210 GB large.
 
 ### Step 1: Clone isPCR
