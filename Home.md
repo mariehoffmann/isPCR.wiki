@@ -24,27 +24,48 @@ In order to run the *in silico* PCR tool on the latest reference dataset provide
 ### Prerequisites
 
   * Python3
-  * enough storage capacities, mainly for the reference data set that covers the taxonomic branches you are insterested in (the complete `nt(.fasta)` data set is about 210 GB!)
+  * PostgreSQL
+  * Free space depending on the size of your reference data set. The complete `nt(.fasta)` data set is about 210 GB large.
 
 ### Step 1: Clone isPCR
 In your git directory:
 ```
 cd ~/git
 git clone https://github.com/mariehoffmann/isPCR.git
+cd isPCR
 ```
 
-### Step 2: Taxonomy Database
+### Step 2: Build Taxonomy Database
+Launch the `setup` routine which will
+  * create a directory for the taxonomy database (`~/isPCR/taxDB`)
+  * downloads the latest taxonomy with md5 hash check
+  * builds the taxonomy database
+  
+```
+python setup.py --taxonomy
+```
+If you wish to separate download and building you can do
+```
+python setup.py --taxonomy --download
+python setup.py --taxonomy --build
+```  
 As shown in Figure X, the taxonomy database has four tables. Three tables are a subset of the tables provided by NCBI when downloading the taxonomy package, whereas *Accessions* contains a pre-computed list of available accessions given a taxonomic identifier (taxid).
 
-#### Initial Setup
+### Step 3: Build Reference Database
+Launch the `setup` with the `reference` flag which will
+  * create a directory for the reference database (`~/isPCR/refDB`)
+  * downloads the latest `nt` data set from NCBI with md5 hash check
+  * builds the reference database with indexed by accession numbers
+  
+```
+python setup.py --reference
+```
+If you wish to separate download and building you can do
+```
+python setup.py --reference --download
+python setup.py --reference --build
+```  
 
-  1. Download and install PostgreSQL
-  2. Launch the helper script `setup.sh`
-```
-cd ~/git/isPCR
-./setup.sh
-```
-  which 
 
 Create a data directory, e.g.`src_dir`, and place there these unpacked files
      * reference data set: *nt.gz* and *nt.gz.md5* from ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/
