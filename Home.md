@@ -78,7 +78,4 @@ Create a data directory, e.g.`src_dir`, and place there these unpacked files
 
 Taxonomies change over time and should be updated regularly. If you have already setup everything, but just wish to update the taxonomies:
   * `python isPCR.py --update tax_db --src_dir <src_dir> --db_dir <db_dir>`
- 
-### Step 3: BLAST Database
-
 
