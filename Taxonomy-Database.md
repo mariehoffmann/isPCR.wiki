@@ -17,8 +17,8 @@ All known names assigned to a `tax_id` are listed in the table. If there exists 
 
 | Attributes | Constraint | Comment |
 | :-- | :-- | :-- |
-| `tax_id` |  `FOREIGN KEY` | the id of node associated with this name |
-| `name_txt` | 'PRIMARY KEY' | name itself |
+| `tax_id` |  `PRIMARY KEY`, `FOREIGN KEY` | the id of node associated with this name |
+| `name_txt` | `PRIMARY KEY` | name itself |
 | `unique_name` | | the unique variant of this name if name not unique |	
 
 ### Lineage
