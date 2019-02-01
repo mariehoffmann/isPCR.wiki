@@ -53,7 +53,7 @@ If you wish to separate download and building you can do
 python setup.py --taxonomy --download
 python setup.py --taxonomy --build
 ```  
-As shown in Figure X, the taxonomy database has four tables. Three tables are a subset of the tables provided by NCBI when downloading the taxonomy package, whereas *Accessions* contains a pre-computed list of available accessions given a taxonomic identifier (taxid).
+As shown in Figure X, the taxonomy database has four tables. Three tables are a subset of the tables provided by NCBI when downloading the taxonomy package, whereas *Accessions* contains a pre-computed list of available accessions given a taxonomic identifier (taxid). For details see [Wiki Taxonomy](https://github.com/mariehoffmann/isPCR/wiki/Taxonomy-Database).
 
 ### Step 3: Build Reference Database
 Launch the `setup` with the `reference` flag which will
