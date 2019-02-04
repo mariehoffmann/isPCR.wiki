@@ -69,3 +69,4 @@ If you wish to separate download and building you can do
 python setup.py --reference --download
 python setup.py --reference --build
 ```  
+Make sure that you have write permissions for the download and build locations.
