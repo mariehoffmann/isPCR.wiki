@@ -1,4 +1,3 @@
-# Taxonomy Database
 ![database schema](https://github.com/mariehoffmann/isPCR/blob/setup/figures/schema_taxonomy.jpg)
 ## Schema 
 
